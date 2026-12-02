@@ -66,11 +66,11 @@ python src/run_analysis.py
 The dashboard was built in the Power BI service on a semantic model loaded from
 `powerbi/churn_powerbi_data.xlsx`. Full export: [`powerbi/SaaS_Churn_Retention_Dashboard.pdf`](powerbi/SaaS_Churn_Retention_Dashboard.pdf).
 
-**Executive Overview:** KPI cards, MRR trend, MRR vs logo churn, LTV:CAC by channel and plan, first-3-month churn by Day-14 adoption
+**Executive Overview:** KPI cards, a billing-month range filter, MRR trend, MRR vs logo churn, LTV:CAC by channel and plan (log scale), first-3-month churn by Day-14 adoption
 
 ![Executive Overview](powerbi/screenshots/executive_overview.png)
 
-**Cohorts & At-Risk:** monthly cohort retention heatmap and at-risk MRR by risk tier, plan and channel
+**Cohorts & At-Risk:** monthly cohort retention heatmap, and at-risk MRR by risk tier, plan and channel with filters for each
 
 ![Cohorts and At-Risk](powerbi/screenshots/cohorts_at_risk.png)
 
