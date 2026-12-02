@@ -36,8 +36,8 @@ accounts that a customer-success team could act on.
    churned 2.4x as often in their first three months (26.1% vs 10.9%). I'd send an in-app checklist and a CSM email
    on Day 3 and Day 10 to any account that hasn't done it yet.
 2. **Start with the biggest accounts.** 1,196 active accounts ($2.17M ARR) are at risk. Work the top MRR quartile
-   first (`mrr_quartile = 1` in `at_risk_accounts.csv`). If 25% of them adopt after the nudge, that is about
-   $159K of ARR kept.
+   first (`mrr_quartile = 1` in `at_risk_accounts.csv`). If 25% of them adopt after the nudge and then churn
+   like adopters do, about $159K of ARR stays that would otherwise churn within a year.
 3. **Move acquisition spend toward Organic and Partner, away from Outbound Sales on low plans.** Organic and Partner
    Pro accounts return 18-55x their acquisition cost. Outbound Sales on the Starter plan returns 0.15x, so it never
    pays back.
