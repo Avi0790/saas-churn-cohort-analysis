@@ -1,0 +1,15 @@
+{
+  "records_analyzed": 286378,
+  "customers": 6000,
+  "churn_first_3m_non_adopters_pct": 26.1,
+  "churn_first_3m_adopters_pct": 10.9,
+  "churn_gap_pct_points": 15.2,
+  "monthly_churn_non_adopters_pct": 7.88,
+  "monthly_churn_adopters_pct": 3.32,
+  "active_at_risk_accounts": 1196,
+  "at_risk_arr_usd": 2173378.0,
+  "nudge_conversion_assumption": 0.25,
+  "projected_recovered_arr_usd": 159297.0,
+  "latest_mrr_usd": 609455.0,
+  "avg_mrr_churn_pct_last_6m": 3.24
+}
