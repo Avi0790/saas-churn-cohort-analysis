@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "kpi_churn",
+  "position": {
+    "x": 335,
+    "y": 20,
+    "z": 0,
+    "width": 300,
+    "height": 130
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "MRR Churn %"
+                }
+              },
+              "queryRef": "fact_subscriptions.MRR Churn %",
+              "nativeQueryRef": "MRR Churn %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg monthly MRR churn'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

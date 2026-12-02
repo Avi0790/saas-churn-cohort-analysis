@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "adoption_churn",
+  "position": {
+    "x": 900,
+    "y": 480,
+    "z": 0,
+    "width": 360,
+    "height": 220
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customer"
+                    }
+                  },
+                  "Property": "adopted_core_d14"
+                }
+              },
+              "queryRef": "dim_customer.adopted_core_d14",
+              "nativeQueryRef": "adopted_core_d14"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "Logo Churn %"
+                }
+              },
+              "queryRef": "fact_subscriptions.Logo Churn %",
+              "nativeQueryRef": "Logo Churn %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Monthly churn by Day-14 adoption'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

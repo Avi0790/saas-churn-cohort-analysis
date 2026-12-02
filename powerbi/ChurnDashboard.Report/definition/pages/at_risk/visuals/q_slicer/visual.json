@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "q_slicer",
+  "position": {
+    "x": 20,
+    "y": 240,
+    "z": 0,
+    "width": 260,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "mrr_quartile"
+                }
+              },
+              "queryRef": "at_risk_accounts.mrr_quartile",
+              "nativeQueryRef": "mrr_quartile"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MRR quartile (1 = top)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

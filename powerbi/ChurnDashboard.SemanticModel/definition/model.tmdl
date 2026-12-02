@@ -1,0 +1,13 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table dim_customer
+ref table fact_subscriptions
+ref table cohort_retention
+ref table ltv_cac
+ref table at_risk_accounts

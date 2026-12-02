@@ -1,0 +1,58 @@
+table fact_subscriptions
+	measure 'MRR' = SUM ( fact_subscriptions[mrr_usd] )
+		formatString: \$#,0
+
+	measure 'Churned MRR' = CALCULATE ( [MRR], fact_subscriptions[month_status] = "churned" )
+		formatString: \$#,0
+
+	measure 'MRR Churn %' = DIVIDE ( [Churned MRR], [MRR] )
+		formatString: 0.00%
+
+	measure 'Customer Months' = COUNTROWS ( fact_subscriptions )
+		formatString: #,0
+
+	measure 'Logo Churn %' = DIVIDE ( CALCULATE ( [Customer Months], fact_subscriptions[month_status] = "churned" ), [Customer Months] )
+		formatString: 0.00%
+
+	measure 'Latest MRR' = VAR m = MAX ( fact_subscriptions[billing_month] ) RETURN CALCULATE ( [MRR], fact_subscriptions[billing_month] = m )
+		formatString: \$#,0
+
+	measure 'ARPA' = DIVIDE ( [MRR], [Customer Months] )
+		formatString: \$#,0.00
+
+	column customer_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column billing_month
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: billing_month
+		formatString: yyyy-mm-dd
+
+	column mrr_usd
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: mrr_usd
+
+	column seats
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: seats
+
+	column month_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_status
+
+	partition fact_subscriptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Avi0790/saas-churn-cohort-analysis/main/powerbi/fact_subscriptions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", Int64.Type}, {"billing_month", type date}, {"mrr_usd", type number}, {"seats", Int64.Type}, {"month_status", type text}}, "en-US")
+				in
+				    Typed
+

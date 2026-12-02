@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "mrr_trend",
+  "position": {
+    "x": 20,
+    "y": 170,
+    "z": 0,
+    "width": 620,
+    "height": 530
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "billing_month"
+                }
+              },
+              "queryRef": "fact_subscriptions.billing_month",
+              "nativeQueryRef": "billing_month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "MRR"
+                }
+              },
+              "queryRef": "fact_subscriptions.MRR",
+              "nativeQueryRef": "MRR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MRR by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

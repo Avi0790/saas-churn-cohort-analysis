@@ -1,0 +1,67 @@
+table at_risk_accounts
+	column customer_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan
+
+	column company_size
+		dataType: string
+		summarizeBy: none
+		sourceColumn: company_size
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column acquisition_channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column current_mrr
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: current_mrr
+
+	column adopted_core_d14
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: adopted_core_d14
+
+	column events_last_30d
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: events_last_30d
+
+	column events_prior_30d
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: events_prior_30d
+
+	column risk_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_tier
+
+	column mrr_quartile
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: mrr_quartile
+
+	partition at_risk_accounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Avi0790/saas-churn-cohort-analysis/main/outputs/at_risk_accounts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"customer_id", Int64.Type}, {"plan", type text}, {"company_size", type text}, {"region", type text}, {"acquisition_channel", type text}, {"current_mrr", type number}, {"events_last_30d", type number}, {"events_prior_30d", type number}, {"risk_tier", type text}, {"mrr_quartile", Int64.Type}}, "en-US"),
+				    Bools = Table.TransformColumns(Typed, {{"adopted_core_d14", each Text.Lower(_) = "true", type logical}})
+				in
+				    Bools
+

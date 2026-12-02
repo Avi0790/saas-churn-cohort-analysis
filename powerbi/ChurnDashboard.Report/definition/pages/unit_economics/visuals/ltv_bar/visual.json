@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ltv_bar",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "width": 860,
+    "height": 680
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ltv_cac"
+                    }
+                  },
+                  "Property": "acquisition_channel"
+                }
+              },
+              "queryRef": "ltv_cac.acquisition_channel",
+              "nativeQueryRef": "acquisition_channel"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ltv_cac"
+                    }
+                  },
+                  "Property": "plan"
+                }
+              },
+              "queryRef": "ltv_cac.plan",
+              "nativeQueryRef": "plan"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ltv_cac"
+                    }
+                  },
+                  "Property": "Segment LTV to CAC"
+                }
+              },
+              "queryRef": "ltv_cac.Segment LTV to CAC",
+              "nativeQueryRef": "Segment LTV to CAC"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LTV : CAC by acquisition channel and plan'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

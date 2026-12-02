@@ -1,0 +1,59 @@
+table ltv_cac
+	measure 'Segment LTV to CAC' = AVERAGE ( ltv_cac[ltv_to_cac] )
+		formatString: 0.0
+
+	column acquisition_channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+	column plan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plan
+
+	column customers
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: customers
+
+	column avg_cac
+		dataType: double
+		summarizeBy: none
+		sourceColumn: avg_cac
+
+	column arpa
+		dataType: double
+		summarizeBy: none
+		sourceColumn: arpa
+
+	column monthly_churn_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: monthly_churn_pct
+
+	column ltv
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ltv
+
+	column ltv_to_cac
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ltv_to_cac
+
+	column ltv_cac_rank
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: ltv_cac_rank
+
+	partition ltv_cac = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Avi0790/saas-churn-cohort-analysis/main/outputs/ltv_cac.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"acquisition_channel", type text}, {"plan", type text}, {"customers", Int64.Type}, {"avg_cac", type number}, {"arpa", type number}, {"monthly_churn_pct", type number}, {"ltv", type number}, {"ltv_to_cac", type number}, {"ltv_cac_rank", Int64.Type}}, "en-US")
+				in
+				    Typed
+

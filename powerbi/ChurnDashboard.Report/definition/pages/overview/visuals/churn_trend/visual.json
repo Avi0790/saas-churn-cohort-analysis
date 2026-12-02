@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "churn_trend",
+  "position": {
+    "x": 655,
+    "y": 170,
+    "z": 0,
+    "width": 605,
+    "height": 530
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "billing_month"
+                }
+              },
+              "queryRef": "fact_subscriptions.billing_month",
+              "nativeQueryRef": "billing_month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "MRR Churn %"
+                }
+              },
+              "queryRef": "fact_subscriptions.MRR Churn %",
+              "nativeQueryRef": "MRR Churn %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_subscriptions"
+                    }
+                  },
+                  "Property": "Logo Churn %"
+                }
+              },
+              "queryRef": "fact_subscriptions.Logo Churn %",
+              "nativeQueryRef": "Logo Churn %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'MRR churn % and logo churn % by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

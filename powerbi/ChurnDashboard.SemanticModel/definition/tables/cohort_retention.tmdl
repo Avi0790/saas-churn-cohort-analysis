@@ -1,0 +1,40 @@
+table cohort_retention
+	measure 'Retention %' = DIVIDE ( AVERAGE ( cohort_retention[retention_pct] ), 100 )
+		formatString: 0%
+
+	column cohort_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column month_number
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column active_customers
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+	column cohort_size
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cohort_size
+
+	column retention_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: retention_pct
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Avi0790/saas-churn-cohort-analysis/main/outputs/cohort_retention.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month_number", Int64.Type}, {"active_customers", Int64.Type}, {"cohort_size", Int64.Type}, {"retention_pct", type number}}, "en-US"),
+				    Months = Table.TransformColumns(Typed, {{"cohort_month", each Text.Start(_, 7), type text}})
+				in
+				    Months
+

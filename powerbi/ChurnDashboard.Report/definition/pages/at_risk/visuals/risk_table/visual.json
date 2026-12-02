@@ -1,0 +1,171 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "risk_table",
+  "position": {
+    "x": 300,
+    "y": 20,
+    "z": 0,
+    "width": 960,
+    "height": 680
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "at_risk_accounts.customer_id",
+              "nativeQueryRef": "customer_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "plan"
+                }
+              },
+              "queryRef": "at_risk_accounts.plan",
+              "nativeQueryRef": "plan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "company_size"
+                }
+              },
+              "queryRef": "at_risk_accounts.company_size",
+              "nativeQueryRef": "company_size"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "at_risk_accounts.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "acquisition_channel"
+                }
+              },
+              "queryRef": "at_risk_accounts.acquisition_channel",
+              "nativeQueryRef": "acquisition_channel"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "current_mrr"
+                }
+              },
+              "queryRef": "at_risk_accounts.current_mrr",
+              "nativeQueryRef": "current_mrr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "events_last_30d"
+                }
+              },
+              "queryRef": "at_risk_accounts.events_last_30d",
+              "nativeQueryRef": "events_last_30d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "events_prior_30d"
+                }
+              },
+              "queryRef": "at_risk_accounts.events_prior_30d",
+              "nativeQueryRef": "events_prior_30d"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "at_risk_accounts"
+                    }
+                  },
+                  "Property": "risk_tier"
+                }
+              },
+              "queryRef": "at_risk_accounts.risk_tier",
+              "nativeQueryRef": "risk_tier"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Active accounts flagged at risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

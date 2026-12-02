@@ -1,0 +1,4 @@
+relationship subs_to_customer
+	fromColumn: fact_subscriptions.customer_id
+	toColumn: dim_customer.customer_id
+
