@@ -30,10 +30,19 @@ accounts that a customer-success team could act on.
 ![Day-14 adoption vs churn](outputs/figures/day14_adoption_churn.png)
 ![MRR churn trend](outputs/figures/mrr_churn_trend.png)
 
-## Recommendation
+## What I'd recommend
 
-Trigger an in-app checklist and a CSM email on Day 3 and Day 10 for any account that hasn't created its first
-automation. Prioritise accounts in the top MRR quartile (`mrr_quartile = 1` in `at_risk_accounts.csv`).
+1. **Make the core feature the goal of onboarding.** Accounts that hadn't set up their first automation by Day 14
+   churned 2.4x as often in their first three months (26.1% vs 10.9%). I'd send an in-app checklist and a CSM email
+   on Day 3 and Day 10 to any account that hasn't done it yet.
+2. **Start with the biggest accounts.** 1,196 active accounts ($2.17M ARR) are at risk. Work the top MRR quartile
+   first (`mrr_quartile = 1` in `at_risk_accounts.csv`). If 25% of them adopt after the nudge, that is about
+   $159K of ARR kept.
+3. **Move acquisition spend toward Organic and Partner, away from Outbound Sales on low plans.** Organic and Partner
+   Pro accounts return 18-55x their acquisition cost. Outbound Sales on the Starter plan returns 0.15x, so it never
+   pays back.
+4. **Measure it properly.** Run the nudge as an A/B test (nudge vs no nudge) and track Day-14 adoption and
+   90-day logo churn, so the result is causal and not just a correlation.
 
 ## Project structure
 
