@@ -20,6 +20,6 @@ SELECT customer_id, plan, company_size, region, acquisition_channel, current_mrr
          WHEN NOT adopted_core_d14 OR events_last_30d = 0                 THEN 'Medium'
          ELSE 'Low'
        END AS risk_tier,
-       NTILE(4) OVER (ORDER BY current_mrr DESC) AS mrr_quartile   -- 1 = highest-value accounts
+       NTILE(4) OVER (ORDER BY current_mrr DESC, customer_id) AS mrr_quartile   -- 1 = highest-value accounts
 FROM active
-ORDER BY risk_tier, current_mrr DESC;
+ORDER BY risk_tier, current_mrr DESC, customer_id;

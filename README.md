@@ -1,5 +1,7 @@
 # SaaS Customer Churn & Retention Cohort Analysis
 
+![tests](https://github.com/Avi0790/saas-churn-cohort-analysis/actions/workflows/tests.yml/badge.svg)
+
 **Tools:** SQL (DuckDB: CTEs, window functions) · Python (pandas, seaborn) · Power BI
 
 Which customers of a B2B SaaS product churn, and when? This project builds monthly retention cohorts, measures
@@ -16,6 +18,7 @@ accounts that a customer-success team could act on.
 | Subscription + usage records queried | 286,378 |
 | First-3-month churn, accounts that **did not** use the core feature (automations) by Day 14 | **26.1%** |
 | First-3-month churn, accounts that **did** | 10.9% |
+| Same comparison, holding plan, channel, company size and region fixed | 25.5% vs 11.2% |
 | Monthly logo churn, non-adopters vs adopters | 7.9% vs 3.3% |
 | Average gross MRR churn (last 6 months) | 3.2% |
 | Active at-risk accounts (no Day-14 adoption) | 1,196, carrying $2.17M ARR |
@@ -23,6 +26,11 @@ accounts that a customer-success team could act on.
 
 \*If a nudge moves 25% of at-risk non-adopters into the adopter churn curve (assumption in `src/run_analysis.py`).
 
+- **The gap isn't just a different mix of accounts.** Adopters are more often on Pro, so I checked with a logistic
+  regression that holds plan, channel, company size and region fixed. The gap barely moves (2.3× instead of 2.4×).
+  It is still observational: only the A/B test recommended below can show that a nudge *causes* less churn.
+- MRR churn here is churned MRR over the same month's MRR. Measured over the previous month's MRR, the more common
+  definition, the six-month average is 3.3% instead of 3.2%.
 - Accounts that miss core-feature adoption in the first two weeks churn **2.4×** as fast in their first quarter.
 - Organic and Partner Pro accounts have the best LTV:CAC. Starter accounts from paid channels never pay back their CAC (LTV:CAC < 1).
 
@@ -68,6 +76,8 @@ powerbi/               model tables + DAX measures and page layout for the dashb
 pip install -r requirements.txt
 python src/generate_data.py    # optional: data is already committed
 python src/run_analysis.py
+
+pip install -r requirements-dev.txt && python -m pytest
 ```
 
 ## Power BI dashboard

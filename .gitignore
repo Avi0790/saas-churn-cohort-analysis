@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.pbix.bak
+.pytest_cache/
