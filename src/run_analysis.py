@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import duckdb
+import statsmodels.formula.api as smf
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -12,12 +13,28 @@ SQL, OUT, FIG = ROOT / "sql", ROOT / "outputs", ROOT / "outputs" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
 # Opportunity-sizing assumption: share of at-risk non-adopters an onboarding nudge converts
-# into Day-14 adopters (in line with commonly reported onboarding-email lift; tune as needed).
+# into Day-14 adopters. This is an assumption, not a measured result; change it to see other scenarios.
 NUDGE_CONVERSION = 0.25
 
 
 def q(con, name):
     return con.execute((SQL / name).read_text()).df()
+
+
+def adjusted_churn(con):
+    """First-3-month churn for non-adopters and adopters with the same mix of accounts.
+
+    Adopters could churn less just because more of them are on Pro or came from a better channel. A logistic
+    regression holds plan, channel, company size and region fixed, then predicts churn for every account
+    as a non-adopter and as an adopter.
+    """
+    df = con.execute("""
+        SELECT adopted_core_d14::INT AS adopted, plan, acquisition_channel, company_size, region,
+               (churn_month IS NOT NULL AND
+                DATE_DIFF('month', DATE_TRUNC('month', signup_date), churn_month) <= 2)::INT AS churned
+        FROM customer_facts WHERE signup_date <= DATE '2026-07-31' ORDER BY customer_id""").df()
+    model = smf.logit("churned ~ adopted + C(plan) + C(acquisition_channel) + C(company_size) + C(region)", df).fit(disp=0)
+    return tuple(100 * model.predict(df.assign(adopted=flag)).mean() for flag in (0, 1))
 
 
 def main():
@@ -36,8 +53,8 @@ def main():
     for name, df in {"cohort_retention": cohorts, "day14_adoption_churn": adoption, "mrr_churn": mrr,
                      "ltv_cac": ltv, "at_risk_accounts": risk}.items():
         df.to_csv(OUT / f"{name}.csv", index=False)
-    con.execute("COPY (SELECT * FROM customer_facts) TO 'powerbi/dim_customer.csv' (HEADER)")
-    con.execute("COPY (SELECT * FROM subscriptions) TO 'powerbi/fact_subscriptions.csv' (HEADER)")
+    con.execute("COPY (SELECT * FROM customer_facts ORDER BY customer_id) TO 'powerbi/dim_customer.csv' (HEADER)")
+    con.execute("COPY (SELECT * FROM subscriptions ORDER BY customer_id, billing_month) TO 'powerbi/fact_subscriptions.csv' (HEADER)")
 
     # ---- headline metrics
     a = adoption.set_index("segment")
@@ -55,11 +72,15 @@ def main():
     at_risk_arr = at_risk.current_mrr.sum() * 12
     recovered_arr = at_risk_arr * NUDGE_CONVERSION * (annual_churn_non - annual_churn_yes)
 
+    adjusted_non, adjusted_yes = adjusted_churn(con)
+
     summary = {
         "records_analyzed": int(n_records),
         "customers": int(con.execute("SELECT COUNT(*) FROM customers").fetchone()[0]),
         "churn_first_3m_non_adopters_pct": float(non.churn_rate_first_3m_pct),
         "churn_first_3m_adopters_pct": float(yes.churn_rate_first_3m_pct),
+        "adjusted_churn_first_3m_non_adopters_pct": round(adjusted_non, 1),
+        "adjusted_churn_first_3m_adopters_pct": round(adjusted_yes, 1),
         "churn_gap_pct_points": round(float(churn_gap_pts), 1),
         "monthly_churn_non_adopters_pct": round(100 * m[False], 2),
         "monthly_churn_adopters_pct": round(100 * m[True], 2),
@@ -69,6 +90,7 @@ def main():
         "projected_recovered_arr_usd": round(float(recovered_arr), 0),
         "latest_mrr_usd": round(float(mrr.iloc[-1].mrr), 0),
         "avg_mrr_churn_pct_last_6m": round(float(mrr.tail(6).mrr_churn_pct.mean()), 2),
+        "avg_mrr_churn_of_starting_mrr_pct_last_6m": round(float((100 * mrr.churned_mrr / mrr.prev_mrr).tail(6).mean()), 2),
     }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
